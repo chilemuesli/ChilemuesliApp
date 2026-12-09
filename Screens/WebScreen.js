@@ -16,19 +16,7 @@ const WebScreen = () => {
     });
   }, [navigation, route.params?.title]);
 
-  const onShouldStartLoadWithRequest = (navigator) => {
-    return true;
-  };
-
-  return (
-    <WebView
-      source={{uri: url}}
-      style={styles.scrollView}
-      scalesPageToFit={true}
-      onShouldStartLoadWithRequest={onShouldStartLoadWithRequest}
-      onNavigationStateChange={onShouldStartLoadWithRequest}
-    />
-  );
+  return <WebView source={{uri: url}} style={styles.scrollView} />;
 };
 
 const styles = StyleSheet.create({

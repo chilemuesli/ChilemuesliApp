@@ -7,6 +7,7 @@ import {
   Pressable,
 } from 'react-native';
 import {Button} from '@rneui/themed';
+import {WebView} from 'react-native-webview';
 import ScalableImage from '../Components/ScalableImage';
 import {
   COLOR_PRIMARY,
@@ -138,6 +139,14 @@ export default class WelcomeScreen extends React.Component {
             />*/}
           </View>
         </ScrollView>
+        {/* Unsichtbarer WebView: wärmt WebKit vor, damit der erste echte WebView ohne UI-Freeze öffnet */}
+        <WebView
+          source={{html: '<html></html>'}}
+          style={styles.prewarmWebView}
+          pointerEvents="none"
+          accessible={false}
+          importantForAccessibility="no-hide-descendants"
+        />
       </View>
     );
   }
@@ -164,6 +173,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
+  },
+  prewarmWebView: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    opacity: 0,
   },
   button: BUTTON_STYLES,
   buttonTitle: BUTTON_TITLE_STYLES,
